@@ -2,23 +2,29 @@ spring:
   application:
     name: ride-service
 
-	server:
-	  port: ${SERVER_PORT}
+  server:
+    port: ${SERVER_PORT}
 
-	config:
-	  import:
-	    optional:
-	      file: .env[.properties]
+  config:
+    import:
+      optional:
+        file: .env[.properties]
 
-	datasource:
-	  url: ${DB_URL}
-	  username: ${DB_USER}
-	  password: ${DB_PASS}
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASS}
 
-	jpa:
-	  hibernate:
-	    ddl-auto: validate
+  jpa:
+    hibernate:
+      ddl-auto: validate
 
-	flyway:
-	  enabled: true
-	  locations: classpath:db/migration
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+services:
+  user:
+    url: ${USER_SERVICE_URL:http://localhost:8081}
+  driver:
+    url: ${DRIVER_SERVICE_URL:http://localhost:8082}
