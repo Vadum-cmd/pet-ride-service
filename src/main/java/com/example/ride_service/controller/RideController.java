@@ -79,7 +79,7 @@ public class RideController {
 		@ApiResponse(responseCode = "503", description = "driver-service is unavailable")
 	})
 	@PostMapping("/{rideId}/accept")
-	public ResponseEntity<RideResponse> acceptRide(@PathVariable UUID rideId, @Valid @RequestBody AcceptRideRequest request) {
+	public ResponseEntity<RideResponse> acceptRide(@PathVariable("rideId") UUID rideId, @Valid @RequestBody AcceptRideRequest request) {
 		log.info("POST /api/rides/{}/accept - driverId={}", rideId, request.driverId());
 		return ResponseEntity.ok(rideService.acceptRide(rideId, request));
 	}
@@ -92,7 +92,7 @@ public class RideController {
 		@ApiResponse(responseCode = "409", description = "Invalid status transition")
 	})
 	@PatchMapping("/{rideId}/status")
-	public ResponseEntity<RideResponse> updateRideStatus(@PathVariable UUID rideId, @Valid @RequestBody UpdateRideStatusRequest request) {
+	public ResponseEntity<RideResponse> updateRideStatus(@PathVariable("rideId") UUID rideId, @Valid @RequestBody UpdateRideStatusRequest request) {
 		log.info("PATCH /api/rides/{}/status - newStatus={}", rideId, request.rideStatus());
 		return ResponseEntity.ok(rideService.updateRideStatus(rideId, request));
 	}
@@ -104,7 +104,7 @@ public class RideController {
 		@ApiResponse(responseCode = "409", description = "Cannot cancel ride in current status")
 	})
 	@PostMapping("/{rideId}/cancel")
-	public ResponseEntity<RideResponse> cancelRide(@PathVariable UUID rideId) {
+	public ResponseEntity<RideResponse> cancelRide(@PathVariable("rideId") UUID rideId) {
 		log.info("POST /api/rides/{}/cancel", rideId);
 		return ResponseEntity.ok(rideService.cancelRide(rideId));
 	}
@@ -112,7 +112,7 @@ public class RideController {
 	@Operation(summary = "Get ride history for a passenger")
 	@ApiResponse(responseCode = "200", description = "Passenger ride history returned")
 	@GetMapping("/passenger/{passengerId}")
-	public ResponseEntity<List<RideResponse>> getPassengerRides(@PathVariable UUID passengerId) {
+	public ResponseEntity<List<RideResponse>> getPassengerRides(@PathVariable("passengerId") UUID passengerId) {
 		log.info("GET /api/rides/passenger/{}", passengerId);
 		return ResponseEntity.ok(rideService.getPassengerRides(passengerId));
 	}
@@ -120,7 +120,7 @@ public class RideController {
 	@Operation(summary = "Get ride history for a driver")
 	@ApiResponse(responseCode = "200", description = "Driver ride history returned")
 	@GetMapping("/driver/{driverId}")
-	public ResponseEntity<List<RideResponse>> getDriverRides(@PathVariable UUID driverId) {
+	public ResponseEntity<List<RideResponse>> getDriverRides(@PathVariable("driverId") UUID driverId) {
 		log.info("GET /api/rides/driver/{}", driverId);
 		return ResponseEntity.ok(rideService.getDriverRides(driverId));
 	}

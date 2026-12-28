@@ -3,8 +3,11 @@ package com.example.ride_service.service;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+import org.springframework.stereotype.Service;
+
 import com.example.ride_service.model.CarClass;
 
+@Service
 public class PricingService {
 	private static final double EARTH_RADIUS_KM = 6371.0;
 	private static final BigDecimal BASE_FARE = new BigDecimal("50.00");
